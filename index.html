@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Integral · Aureanza · Tragaluz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f5f0;
+    --surface: #ffffff;
+    --surface2: #f0ece5;
+    --border: #e0dbd2;
+    --ink: #1a1814;
+    --ink2: #5a5650;
+    --ink3: #9a948a;
+    --a: #7a3d1e;
+    --a-bg: #faeee8;
+    --a-border: #e8c4b0;
+    --b: #3a4a5a;
+    --b-bg: #ecf0f4;
+    --b-border: #c8d2dc;
+    --ok: #3b6d11;
+    --ok-bg: #eaf3de;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 32px 16px 80px;
+    display: flex;
+    justify-content: center;
+    line-height: 1.5;
+  }
+  
+  /* CONTENEDOR DE PÁGINAS */
+  .page-view {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    width: 100%;
+    max-width: 900px; /* Tamaño unificado */
+  }
+  .page-view.active {
+    display: block;
+    opacity: 1;
+  }
+  
+  .wrap { width: 100%; }
+
+  /* ESTILOS COMPARTIDOS */
+  .logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .logo-text { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink3); font-weight: 500; }
+  .tag { display: inline-block; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; padding: 4px 11px; border-radius: 100px; font-weight: 600; margin-bottom: 14px; background: var(--surface2); color: var(--ink); }
+  
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 6vw, 64px); font-weight: 700; line-height: 1.05; margin-bottom: 16px; letter-spacing: -0.5px; }
+  h1 em { font-style: italic; color: var(--a); font-weight: 400; }
+  h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 40px); font-weight: 600; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.3px; }
+  h2 em { font-style: italic; color: var(--a); font-weight: 400; }
+  h3 { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; }
+
+  /* ESTILOS CONCEPTUALES (Página 1) */
+  .lead { font-size: 18px; color: var(--ink2); line-height: 1.7; max-width: 720px; margin-bottom: 48px; font-weight: 300; }
+  .section-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 48px 40px; margin-bottom: 32px; position: relative; overflow: hidden; }
+  @media (max-width: 600px) { .section-box { padding: 32px 24px; } }
+  .section-box.highlight { background: var(--ink); color: var(--surface); border: none; }
+  .section-box.highlight h2, .section-box.highlight h3, .section-box.highlight .subtitle-text, .section-box.highlight em { color: var(--surface); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; gap: 24px; } }
+
+  .process-steps { display: flex; justify-content: space-between; position: relative; margin-top: 40px; padding-top: 20px; }
+  .process-steps::before { content: ''; position: absolute; top: 44px; left: 20px; right: 20px; height: 1px; border-top: 2px dotted var(--border); z-index: 0; }
+  @media (max-width: 768px) { .process-steps { flex-direction: column; gap: 32px; } .process-steps::before { display: none; } }
+  .step { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 1; }
+  @media (max-width: 768px) { .step { flex-direction: row; text-align: left; align-items: flex-start; gap: 20px; } }
+  .step-num { width: 48px; height: 48px; background: var(--surface2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--ink3); margin-bottom: 16px; border: 4px solid var(--surface); }
+  .step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; line-height: 1.2; }
+  .step-desc { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+
+  .methodology-list { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 600px) { .methodology-list { grid-template-columns: 1fr; } }
+  .method-block { background: var(--surface2); padding: 24px; border-radius: 12px; }
+  .method-block h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 12px; display: flex; align-items: baseline; gap: 8px; }
+  .method-block h4 span { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--a); font-weight: 700; }
+  .method-ul { list-style: none; }
+  .method-ul li { font-size: 13px; color: var(--ink2); margin-bottom: 8px; padding-left: 12px; position: relative; line-height: 1.4; }
+  .method-ul li::before { content: ''; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; background: var(--ink3); border-radius: 50%; }
+
+  .action-bar { position: sticky; bottom: 24px; margin-top: 48px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px); border: 1px solid var(--border); padding: 16px 24px; border-radius: 100px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); z-index: 100; }
+  @media (max-width: 600px) { .action-bar { flex-direction: column; gap: 16px; text-align: center; border-radius: 20px; padding: 20px; } }
+  .action-text { font-size: 14px; color: var(--ink2); }
+  .action-text strong { color: var(--ink); font-weight: 600; }
+
+  .btn-primary { background: var(--ink); color: var(--surface); padding: 14px 28px; border-radius: 100px; text-decoration: none; font-weight: 500; font-size: 14px; cursor: pointer; border: none; font-family: 'Outfit', sans-serif; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { background: var(--a); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(122, 61, 30, 0.2); }
+  .btn-primary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  
+  .btn-back { background: none; border: 1px solid var(--border); color: var(--ink2); padding: 8px 16px; border-radius: 100px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-family: 'Outfit', sans-serif; }
+  .btn-back:hover { background: var(--surface2); color: var(--ink); border-color: var(--ink3); }
+
+  /* ESTILOS COMERCIALES (Página 2) */
+  .subtitle-text { font-size: 14px; color: var(--ink2); line-height: 1.7; max-width: 620px; }
+  .doc-meta { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-top: 28px; margin-bottom: 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 600px) { .doc-meta { grid-template-columns: repeat(2, 1fr); } }
+  .meta-item .meta-lbl { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .meta-item .meta-val { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .intro { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: var(--ink2); line-height: 1.55; margin-bottom: 44px; padding-left: 18px; border-left: 2px solid var(--a); }
+
+  .section-comercial { margin-bottom: 48px; }
+  .section-head { margin-bottom: 22px; }
+
+  .proposal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 32px 28px; margin-bottom: 28px; }
+  @media (max-width: 540px) { .proposal { padding: 24px 20px; } }
+  .proposal.prop-a { border-left: 4px solid var(--a); }
+  .prop-tag { display: inline-block; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; padding: 4px 11px; border-radius: 100px; font-weight: 600; margin-bottom: 14px; }
+  .prop-a .prop-tag { background: var(--a); color: #fff; }
+  .prop-intro { font-size: 14px; color: var(--ink2); line-height: 1.65; margin-bottom: 26px; max-width: 640px; }
+
+  .module { border-top: 1px solid var(--border); padding: 22px 0; }
+  .module:first-of-type { border-top: none; padding-top: 0; }
+  .module:last-of-type { padding-bottom: 0; }
+  .module-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .module-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--a); font-weight: 600; flex-shrink: 0; }
+  .module-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .module-tag-opt { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); background: var(--surface2); padding: 3px 9px; border-radius: 100px; margin-left: auto; flex-shrink: 0; font-weight: 600; }
+  .module-desc { font-size: 13px; color: var(--ink2); line-height: 1.65; margin-bottom: 14px; }
+
+  .incl-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 12px; }
+  @media (max-width: 540px) { .incl-list { grid-template-columns: 1fr; } }
+  .incl-item { font-size: 12.5px; color: var(--ink2); line-height: 1.5; padding-left: 14px; position: relative; }
+  .incl-item::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; background: var(--ink3); border-radius: 50%; }
+
+  .selector-row { display: flex; flex-direction: column; gap: 14px; background: var(--surface2); border-radius: 12px; padding: 18px; margin-top: 16px; transition: all 0.3s ease; }
+  .selector { display: flex; flex-direction: column; gap: 8px; }
+  .sel-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); }
+  .sel-options { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sel-btn { flex: 1; min-width: 130px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 12.5px; color: var(--ink2); cursor: pointer; transition: all 0.15s; text-align: left; }
+  .sel-btn:hover { border-color: var(--ink3); }
+  .sel-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .sel-btn .sb-title { font-weight: 600; display: block; font-size: 12.5px; }
+  .sel-btn .sb-sub { font-size: 10.5px; opacity: 0.7; display: block; margin-top: 2px; }
+  .sel-btn.active .sb-sub { opacity: 0.8; }
+  .sel-btn .sb-price { display: block; font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 700; margin-top: 6px; line-height: 1; letter-spacing: -0.3px; }
+  .sel-btn .sb-price small { font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 500; opacity: 0.6; letter-spacing: 0.5px; margin-left: 2px; }
+  .sel-btn.active .sb-price small { opacity: 0.8; }
+
+  .toggle-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.15s; user-select: none; }
+  .toggle-row:hover { border-color: var(--ink3); }
+  .toggle-row.active { border-color: var(--a); background: var(--a-bg); }
+  .toggle-switch { width: 36px; height: 20px; background: var(--border); border-radius: 100px; position: relative; flex-shrink: 0; transition: all 0.2s; }
+  .toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .toggle-row.active .toggle-switch { background: var(--a); }
+  .toggle-row.active .toggle-switch::after { transform: translateX(16px); }
+  .toggle-text { flex: 1; }
+  .toggle-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .toggle-sub { font-size: 11.5px; color: var(--ink3); margin-top: 2px; line-height: 1.4; }
+  .toggle-price { font-size: 13px; font-weight: 600; color: var(--ink2); white-space: nowrap; }
+
+  .breakdown { background: var(--surface2); border-radius: 12px; padding: 20px 22px; margin-top: 24px; }
+  .bd-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; font-size: 13px; color: var(--ink2); border-bottom: 1px solid var(--border); gap: 14px; }
+  .bd-row:last-of-type { border-bottom: none; }
+  .bd-row.hidden { display: none; }
+  .bd-label { color: var(--ink2); }
+  .bd-label small { font-size: 10.5px; color: var(--ink3); display: block; }
+  .bd-val { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bd-total { padding-top: 14px; margin-top: 6px; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .bd-total .bd-label { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); }
+  .bd-total .bd-val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.5px; }
+  .bd-iva { font-size: 11px; color: var(--ink3); margin-top: 4px; text-align: right; }
+  .bd-saving { font-size: 11.5px; color: var(--ok); margin-top: 6px; padding: 6px 10px; background: var(--ok-bg); border-radius: 6px; text-align: center; font-weight: 500; }
+  .bd-saving.hidden { display: none; }
+
+  .rate-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 600px) { .rate-grid { grid-template-columns: 1fr; } }
+  .rate-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .rate-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .rate-desc { font-size: 11.5px; color: var(--ink3); line-height: 1.45; }
+  .rate-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--a); letter-spacing: -0.3px; margin-top: 4px; }
+  .rate-price small { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 500; color: var(--ink3); letter-spacing: 0.3px; margin-left: 4px; }
+  .rate-note { font-size: 12px; color: var(--ink2); font-style: italic; margin-top: 14px; line-height: 1.6; padding: 12px 14px; background: var(--surface2); border-radius: 8px; }
+
+  .terms { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 28px; }
+  @media (max-width: 540px) { .terms { padding: 22px 20px; } }
+  .term-item { padding: 12px 0; border-top: 1px solid var(--border); }
+  .term-item:first-of-type { border-top: none; padding-top: 0; }
+  .term-title { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--a); margin-bottom: 6px; }
+  .term-body { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+  .term-body strong { color: var(--ink); font-weight: 600; }
+
+  .footer { margin-top: 50px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-start; font-size: 12px; color: var(--ink3); }
+  .footer-l { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--ink2); }
+  .footer-r { line-height: 1.6; text-align: right; }
+  @media (max-width: 540px) { .footer-r { text-align: left; } }
+
+  .anchor-nav { position: fixed; top: 50%; right: 24px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; z-index: 10; }
+  @media (max-width: 1100px) { .anchor-nav { display: none; } }
+  .anchor-dot { width: 8px; height: 8px; background: var(--border); border-radius: 50%; cursor: pointer; transition: all 0.2s; position: relative; }
+  .anchor-dot:hover { background: var(--ink3); transform: scale(1.3); }
+  .anchor-dot.active { background: var(--a); transform: scale(1.3); }
+  .anchor-dot::before { content: attr(data-label); position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); white-space: nowrap; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+  .anchor-dot:hover::before { opacity: 1; }
+
+  .price-anim { transition: opacity 0.15s; }
+  .price-anim.flash { opacity: 0.3; }
+
+  .section-toggle { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding-bottom: 16px; border-bottom: 1px solid var(--border); transition: all 0.3s; }
+  .section-toggle.open { border-bottom-color: transparent; padding-bottom: 0; }
+  .section-toggle .section-head { margin-bottom: 0; }
+  .section-toggle:not(.open) h2 { display: none; }
+  .section-toggle:not(.open) h3 { margin-bottom: 0; }
+  .section-toggle .chevron { width: 28px; height: 28px; fill: none; stroke: var(--ink3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s ease, stroke 0.3s; }
+  .section-toggle:hover .chevron { stroke: var(--a); }
+  .section-toggle.open .chevron { transform: rotate(180deg); stroke: var(--a); }
+  
+  .collapse-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
+  .collapse-wrap.open { grid-template-rows: 1fr; }
+  .collapse-inner { overflow: hidden; }
+  .collapse-content { padding-top: 24px; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1: PRESENTACIÓN CONCEPTUAL -->
+<div id="view-conceptual" class="page-view active">
+  <div class="wrap">
+    <div class="logo-row">
+      <div class="logo-dot"></div>
+      <div class="logo-text">Tragaluz · Narrativas espaciales</div>
+    </div>
+
+    <span class="tag">Presentación de Propuesta</span>
+    
+    <!-- Título ajustado -->
+    <h1 style="margin-bottom: 0;">Tragaluz</h1>
+    <h2 style="font-weight: 400; margin-top: 4px; margin-bottom: 24px;"><em>Narrativas espaciales</em></h2>
+    
+    <p class="lead">Para Aureanza y el Arquitecto Francisco Torres, no buscamos solo generar contenido, buscamos <strong>crear un universo</strong>. Creemos en el diseño estratégico enfocado en el usuario, respaldado por metodologías ágiles, iteración y adaptabilidad continua.</p>
+
+    <div class="section-box highlight">
+      <h3>¿Cómo lo hacemos?</h3>
+      <h2>Escuchar | Crear estrategias | <em>Contar historias</em></h2>
+      
+      <div class="grid-2" style="margin-top: 32px;">
+        <div>
+          <h4 style="font-size: 16px; margin-bottom: 8px; font-weight: 600;">Análisis de la información</h4>
+          <p style="font-size: 14px; opacity: 0.7; line-height: 1.5; margin-bottom: 24px;">Datos estadísticos de las Comunidades.</p>
+          
+          <h4 style="font-size: 16px; margin-bottom: 8px; font-weight: 600;">Definición de canales</h4>
+          <p style="font-size: 14px; opacity: 0.7; line-height: 1.5;">Puntos relevantes de impacto en las comunidades.</p>
+        </div>
+        <div>
+          <h4 style="font-size: 16px; margin-bottom: 8px; font-weight: 600;">Modelo de ejecución</h4>
+          <p style="font-size: 14px; opacity: 0.7; line-height: 1.5; margin-bottom: 24px;">Esquema de la metodología y cronograma de trabajo.</p>
+          
+          <h4 style="font-size: 16px; margin-bottom: 8px; font-weight: 600;">Medición de resultados</h4>
+          <p style="font-size: 14px; opacity: 0.7; line-height: 1.5;">Informes y métricas del contenido realizado.</p>
+        </div>
+      </div>
+      <div style="margin-top: 24px;">
+          <h4 style="font-size: 16px; margin-bottom: 8px; font-weight: 600;">Estrategia y creatividad</h4>
+          <p style="font-size: 14px; opacity: 0.7; line-height: 1.5;">Componentes del plan estratégico de comunicación.</p>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h3>Proceso Creativo</h3>
+      <h2>El camino hacia la <em>identidad</em>.</h2>
+      <p style="font-size: 14px; color: var(--ink2); line-height: 1.6; max-width: 600px;">Nuestro proceso se basa en un enfoque iterativo para asegurar que cada pieza de comunicación responda a un objetivo claro.</p>
+
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-title">Empatizar<br>Investigar</div>
+          <div class="step-desc">Mapa de actores y capacidades. Contexto, cliente, usuario y mercado. -> <em>Objetivos</em></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-title">Definir</div>
+          <div class="step-desc">Ordenar información. Síntesis, historias, hallazgos y conceptos. -> <em>Oportunidades</em></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-title">Idear</div>
+          <div class="step-desc">Ideas diversas para alcanzar los objetivos. Diverger e innovar. -> <em>Disrupción</em></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-title">Prototipar</div>
+          <div class="step-desc">Crear plantillas y modelos para ejecutar. Converger, priorizar y filtrar. -> <em>Construcción de identidad</em></div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-title">Testear<br>Ejecutar</div>
+          <div class="step-desc">Enfrentar las ideas al mercado. Publicar, medir, analizar y ajustar. -> <em>Acción y repetición</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h3>Estructura del Servicio</h3>
+      <h2>Nuestra <em>metodología</em> de trabajo.</h2>
+      <p style="font-size: 14px; color: var(--ink2); line-height: 1.6; max-width: 600px;">El despliegue táctico se organiza en fases claramente definidas para garantizar el orden, la calidad y el cumplimiento de los objetivos comunicacionales.</p>
+
+      <div class="methodology-list">
+        <div class="method-block">
+          <h4><span>1</span> Descripción y Análisis</h4>
+          <ul class="method-ul">
+            <li>Descripción del proyecto.</li>
+            <li>Análisis de la presencia online de la empresa, competidores y referentes.</li>
+            <li>Definir recursos, equipo y presupuesto.</li>
+          </ul>
+        </div>
+
+        <div class="method-block">
+          <h4><span>2</span> Target, Plataformas y Objetivos</h4>
+          <ul class="method-ul">
+            <li>Definir audiencias y buyer personas.</li>
+            <li>Elección de plataformas estratégicas.</li>
+            <li>Objetivos de comunicación en medios sociales.</li>
+          </ul>
+        </div>
+
+        <!-- Documentación expandida -->
+        <div class="method-block">
+          <h4><span>3</span> Documentación</h4>
+          <ul class="method-ul">
+            <li>Guía de estilo y usos en medios sociales.</li>
+            <li>Lineamientos visuales aplicados a renders y proyectos de arquitectura.</li>
+            <li>Manual de tono, voz y arquetipo para la marca personal de Francisco Torres.</li>
+            <li>Estructura base y guiones de respuesta corporativa para prospectos.</li>
+          </ul>
+        </div>
+
+        <div class="method-block">
+          <h4><span>4</span> Plan de Acciones</h4>
+          <ul class="method-ul">
+            <li>Plan de acciones en medios sociales.</li>
+            <li>Calendario de acciones y distribución.</li>
+          </ul>
+        </div>
+
+        <div class="method-block">
+          <h4><span>5</span> Planificación de Contenidos</h4>
+          <ul class="method-ul">
+            <li>Planificación de contenidos semestral.</li>
+            <li>Plan de publicaciones mensual táctico.</li>
+          </ul>
+        </div>
+
+        <div class="method-block">
+          <h4><span>6</span> Monitorización y Evaluación</h4>
+          <ul class="method-ul">
+            <li>Establecer KPIs y herramientas de seguimiento.</li>
+            <li>Monitorización y medición de resultados.</li>
+            <li>Elaboración de informes y evaluación de aprendizajes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <div class="action-text">
+        ¿Listo para avanzar? <strong>Revisa los escenarios de inversión y el alcance detallado.</strong>
+      </div>
+      <!-- Botón dinámico para cambiar de vista -->
+      <button onclick="switchView('view-comercial')" class="btn-primary">
+        Ver Propuesta Comercial
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="footer">
+      <div class="footer-l">tragaluz.<br><span style="font-style:normal;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3)">Narrativas espaciales</span></div>
+      <div class="footer-r">
+        tragaluzstudio@gmail.com<br>
+        3046647238 · 316 3571245<br>
+        tragaluz.myportfolio.com
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 2: PROPUESTA COMERCIAL / TÉCNICA -->
+<div id="view-comercial" class="page-view">
+  
+  <nav class="anchor-nav">
+    <div class="anchor-dot" data-label="Propuesta" onclick="scrollTo2('#opcion-a')"></div>
+    <div class="anchor-dot" data-label="Tarifas" onclick="scrollTo2('#tarifas')"></div>
+    <div class="anchor-dot" data-label="Términos" onclick="scrollTo2('#terminos')"></div>
+  </nav>
+
+  <div class="wrap">
+    
+    <div style="margin-bottom: 24px;">
+      <button onclick="switchView('view-conceptual')" class="btn-back">
+        <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Volver a la presentación
+      </button>
+    </div>
+
+    <div class="logo-row">
+      <div class="logo-dot"></div>
+      <div class="logo-text">Tragaluz · Narrativas espaciales</div>
+    </div>
+
+    <h1>Plan de medios y<br><em>producción audiovisual</em></h1>
+    <p class="subtitle-text">Propuesta comercial para el desarrollo de comunicaciones recurrentes de Aureanza SAS y la marca personal del arquitecto Francisco Torres. Un sistema de acompañamiento integral diseñado a la medida de la marca.</p>
+
+    <div class="doc-meta">
+      <div class="meta-item">
+        <div class="meta-lbl">Cliente</div>
+        <div class="meta-val">Aureanza SAS<br><span style="color:var(--ink3);font-size:12px;line-height:1.4;display:block;margin-top:2px;">NIT 901300943-6<br>Francisco Torres</span></div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-lbl">Cotización</div>
+        <div class="meta-val">TGZ14302</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-lbl">Fecha</div>
+        <div class="meta-val">28 de Mayo de 2026</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-lbl">Validez</div>
+        <div class="meta-val">15 días calendario</div>
+      </div>
+    </div>
+
+    <p class="intro">Tras la producción audiovisual realizada para los proyectos Ramelli y Lellarge, presentamos el esquema de trabajo recurrente para estructurar el lenguaje visual y proyectar la presencia de Aureanza en sus canales digitales.</p>
+
+    <div class="section-comercial" id="opcion-a">
+      <div class="proposal prop-a">
+        <span class="prop-tag">Plan de medios integral</span>
+        <h2 style="margin-bottom:14px">Un sistema de comunicaciones <em>diseñado a medida</em>.</h2>
+        <p class="prop-intro">Esta modalidad parte de un diagnóstico estricto de marca y construye una estrategia editorial que define voz, tono, lenguaje y formatos para Aureanza y para la marca personal de Francisco Torres. Integra el desarrollo completo de activos mensuales y la opción de delegar la gestión del ecosistema digital.</p>
+
+        <div class="module" id="a-mod-1">
+          <div class="module-head">
+            <div class="module-num">01</div>
+            <div class="module-title">Consultoría estratégica + manual visual</div>
+            <div class="module-tag-opt">Opcional</div>
+          </div>
+          <p class="module-desc">Trabajo metodológico integral que sienta los cimientos conceptuales y estratégicos de la marca. Un proceso inmersivo de estrategia creativa para definir un lenguaje visual y narrativo propio, garantizando que cada comunicación futura responda a un propósito claro y diferenciado:</p>
+          
+          <div class="breakdown" style="background:var(--surface); border:1px solid var(--border); margin-top:16px; padding: 22px;">
+            <div style="font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--ink3); margin-bottom:14px;">Desglose de oferta de valor</div>
+            
+            <div class="bd-row" style="flex-direction:column; gap:8px; border-bottom: 1px dashed var(--border); padding-bottom: 12px; padding-top:0;">
+              <div style="display:flex; justify-content:space-between; width:100%; align-items: baseline;">
+                  <div class="bd-label" style="font-weight:600; color:var(--ink);">Diagnóstico e Investigación de Mercado</div>
+              </div>
+              <div style="font-size:12.5px; color:var(--ink2); line-height:1.55; white-space: normal;">Realizamos el análisis de la marca, su mercado y sus referentes para definir sus necesidades reales. Parte de una auditoría de la percepción y los signos preexistentes (qué mantener, ajustar o eliminar), un análisis de contexto con referentes y competencias directas, y el perfil estratégico del proyecto. Cierra con la socialización de hallazgos: un informe con las fortalezas y debilidades de la marca que orienta lo que se quiere lograr.</div>
+            </div>
+      
+            <div class="bd-row" style="flex-direction:column; gap:8px; border-bottom: 1px dashed var(--border); padding-top: 12px; padding-bottom: 12px;">
+              <div style="display:flex; justify-content:space-between; width:100%; align-items: baseline;">
+                  <div class="bd-label" style="font-weight:600; color:var(--ink);">Estrategia Narrativa y de Autor</div>
+              </div>
+              <div style="font-size:12.5px; color:var(--ink2); line-height:1.55; white-space: normal;">Definir dos líneas discursivas paralelas (la institucionalidad corporativa para Aureanza y el tono educativo/de autor para el Arq. Francisco Torres). Requiere estructurar matrices de mensajes, arquetipos de marca, tonos y guías de lenguaje técnico para evitar que los canales compitan entre sí y coexistan en un mismo universo comunicativo.</div>
+            </div>
+      
+            <div class="bd-row" style="flex-direction:column; gap:8px; padding-top: 12px; border-bottom: none;">
+              <div style="display:flex; justify-content:space-between; width:100%; align-items: baseline;">
+                  <div class="bd-label" style="font-weight:600; color:var(--ink);">Dirección de Arte y Diseño de Sistemas Visuales</div>
+              </div>
+              <div style="font-size:12.5px; color:var(--ink2); line-height:1.55; white-space: normal;">Es el componente de mayor peso. Diseñar y maquetar desde cero 8 plantillas maestras editables (4 estructuras para formatos carrusel y 4 layouts para Reels/videos verticales), definir los sistemas tipográficos digitales de soporte, y estructurar el manual de revelado fotográfico y composición para arquitectura equivale al desarrollo técnico de una identidad visual digital secundaria.</div>
+            </div>
+            
+            <div class="bd-total" style="margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--border);">
+               <div class="bd-label" style="font-size:11px;">Tiempo de ejecución</div>
+               <div class="bd-val" style="font-family:'Outfit', sans-serif; font-size: 16px; color:var(--ink);">1 mes</div>
+            </div>
+          </div>
+
+          <div class="toggle-row active" id="a-cons-toggle" onclick="toggleCons()" style="margin-top:16px">
+            <div class="toggle-switch"></div>
+            <div class="toggle-text">
+              <div class="toggle-title">Incluir módulo de consultoría inicial</div>
+              <div class="toggle-sub">Desactiva este módulo si la marca ya cuenta con lineamientos visuales y estratégicos definidos.</div>
+            </div>
+            <div class="toggle-price">+ $3.160.000</div>
+          </div>
+
+          <div class="selector-row" id="a-cons-payment-row" style="background: var(--bg); border: 1px solid var(--border); margin-top: 16px;">
+            <div class="selector">
+              <div class="sel-label">Modalidad de pago de consultoría</div>
+              <div class="sel-options" id="a-cons-sel">
+                <button class="sel-btn active" data-mode="contado" onclick="setConsMode('contado')">
+                  <span class="sb-title">Contado al inicio</span>
+                  <span class="sb-sub" id="cons-sub-contado">$3.160.000 pago único</span>
+                </button>
+                <button class="sel-btn" data-mode="3meses" onclick="setConsMode('3meses')">
+                  <span class="sb-title">Diferido a 3 meses</span>
+                  <span class="sb-sub" id="cons-sub-3m">+$1.053.333 / mes</span>
+                </button>
+                <button class="sel-btn" data-mode="6meses" onclick="setConsMode('6meses')">
+                  <span class="sb-title">Diferido a 6 meses</span>
+                  <span class="sb-sub" id="cons-sub-6m">+$526.667 / mes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="module-head">
+            <div class="module-num">02</div>
+            <div class="module-title">Desarrollo mensual de contenidos (Estructura de Producción)</div>
+            <div class="module-tag-opt">Obligatorio</div>
+          </div>
+          <p class="module-desc">Producción audiovisual técnica recurrente. El estudio aterriza la preproducción, ejecuta el rodaje en locación u obra y entrega las piezas finalizadas listas para su distribución.</p>
+
+          <div class="selector-row">
+            <div class="selector">
+              <div class="sel-label">Volumen mensual de contenidos</div>
+              <div class="sel-options" id="a-pkg-sel">
+                <button class="sel-btn active" data-pkg="1" onclick="setPkg('a',1)">
+                  <span class="sb-title">Paquete 1 · 4 contenidos</span>
+                  <span class="sb-price">$2.100.000<small>/ mes</small></span>
+                </button>
+                <button class="sel-btn" data-pkg="2" onclick="setPkg('a',2)">
+                  <span class="sb-title">Paquete 2 · 8 contenidos</span>
+                  <span class="sb-price">$3.830.000<small>/ mes</small></span>
+                </button>
+                <button class="sel-btn" data-pkg="3" onclick="setPkg('a',3)">
+                  <span class="sb-title">Paquete 3 · 16 contenidos</span>
+                  <span class="sb-price">$6.650.000<small>/ mes</small></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="breakdown" style="background:var(--surface); border:1px solid var(--border); margin-top:16px;">
+            <div style="font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--ink3); margin-bottom:10px;">Desglose interno de producción mensual</div>
+            <div class="bd-row"><div class="bd-label">Preproducción y dossier (Briefing, guiones y shotlist)</div><div class="bd-val" id="prod-prep" style="font-size:11.5px; font-weight:600; color:var(--ink2); text-align:right;"></div></div>
+            <div class="bd-row"><div class="bd-label">Sesión de grabación y registro en obra/locación</div><div class="bd-val" id="prod-ses" style="font-size:11.5px; font-weight:600; color:var(--ink2); text-align:right;"></div></div>
+            <div class="bd-row"><div class="bd-label">Edición avanzada de reels vertical 4K</div><div class="bd-val" id="prod-reels" style="font-size:11.5px; font-weight:600; color:var(--ink2); text-align:right;"></div></div>
+            <div class="bd-row"><div class="bd-label">Diagramación de piezas gráficas y carruseles</div><div class="bd-val" id="prod-graf" style="font-size:11.5px; font-weight:600; color:var(--ink2); text-align:right;"></div></div>
+            <div class="bd-row"><div class="bd-label">Edición, revelado digital y retoque de fotografía</div><div class="bd-val" id="prod-foto" style="font-size:11.5px; font-weight:600; color:var(--ink2); text-align:right;"></div></div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="module-head">
+            <div class="module-num">03</div>
+            <div class="module-title">Gestión integral de medios</div>
+            <div class="module-tag-opt">Opcional</div>
+          </div>
+          <p class="module-desc">Delegación del despliegue táctico. El equipo asume la planificación de distribución, copies y publicación directa en ambas cuentas, monitoreando el desempeño cualitativo.</p>
+          <div class="incl-list">
+            <div class="incl-item">Plan ejecutivo de contenidos del ciclo</div>
+            <div class="incl-item">Esquema de frecuencia y distribución estratégica</div>
+            <div class="incl-item">Diseño de parrilla de contenidos</div>
+            <div class="incl-item">Calendario editorial mensual</div>
+            <div class="incl-item">Redacción de copies descriptivos de valor</div>
+            <div class="incl-item">Programación y publicación (Aureanza y Francisco)</div>
+            <div class="incl-item">Monitorización continua e informe editorial básico</div>
+          </div>
+
+          <div class="toggle-row" id="a-gest-toggle" onclick="toggleGest()" style="margin-top:16px">
+            <div class="toggle-switch"></div>
+            <div class="toggle-text">
+              <div class="toggle-title">Incluir gestión integral de medios</div>
+              <div class="toggle-sub">Desactiva este módulo si prefieres realizar la publicación y redacción de copies de forma interna.</div>
+            </div>
+            <div class="toggle-price" id="a-gest-price">+ $1.200.000/mes</div>
+          </div>
+        </div>
+
+        <div class="selector-row">
+          <div class="selector">
+            <div class="sel-label">Duración del compromiso</div>
+            <div class="sel-options" id="a-dur-sel">
+              <button class="sel-btn active" data-dur="3" onclick="setDur('a',3)">
+                <span class="sb-title">3 meses</span>
+                <span class="sb-sub">Ciclo trimestral</span>
+              </button>
+              <button class="sel-btn" data-dur="6" onclick="setDur('a',6)">
+                <span class="sb-title">6 meses · –5%</span>
+                <span class="sb-sub">Ciclo semestral con descuento</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div class="bd-row" id="a-setup-row">
+            <div class="bd-label">Setup de Consultoría (Pago Inicial) <small id="a-setup-sub">Modalidad de pago: Contado al inicio</small></div>
+            <div class="bd-val price-anim" id="a-setup">$3.160.000</div>
+          </div>
+          <div class="bd-row">
+            <div class="bd-label" id="a-base-lbl">Mensualidad · Desarrollo de contenidos <small id="a-base-sub">Paquete 1 · 4 contenidos/mes</small></div>
+            <div class="bd-val price-anim" id="a-base">$2.830.000</div>
+          </div>
+          <div class="bd-row" id="a-cons-amort-row" style="display:none;">
+            <div class="bd-label">Mensualidad · Cuota diferida de consultoría</div>
+            <div class="bd-val price-anim" id="a-cons-amort">$0</div>
+          </div>
+          <div class="bd-row hidden" id="a-gest-row">
+            <div class="bd-label">Mensualidad · Gestión integral de medios <small id="a-gest-sub">Módulo opcional activado</small></div>
+            <div class="bd-val price-anim" id="a-gest-val">$1.200.000</div>
+          </div>
+          
+          <div class="bd-row" style="padding-top:16px; margin-top:12px; border-top: 2px solid var(--ink);">
+            <div class="bd-label" id="a-monthly-lbl" style="font-size:12px; font-weight:700; color:var(--ink); text-transform:uppercase; letter-spacing:1px; margin-top:4px;">Total mensual corriente</div>
+            <div class="bd-val price-anim" id="a-monthly" style="font-family:'Outfit', sans-serif; font-size:22px; font-weight:700; color:var(--ink); letter-spacing:-0.5px;">$2.830.000</div>
+          </div>
+          <div class="bd-row" style="opacity:0.5; border-bottom: none; padding-bottom: 2px; margin-top: 12px;">
+            <div class="bd-label" id="a-recurring-lbl" style="font-size:11.5px">Subtotal servicios mensuales · 3 meses</div>
+            <div class="bd-val price-anim" id="a-recurring" style="font-size:11.5px">$8.490.000</div>
+          </div>
+          <div class="bd-row hidden" id="a-discount-row" style="opacity:0.7; border-bottom: none; padding-bottom: 2px;">
+            <div class="bd-label" style="font-size:11.5px">Descuento por compromiso semestral <small>5% sobre mensualidades de servicio</small></div>
+            <div class="bd-val price-anim" style="color:var(--ok); font-size:11.5px" id="a-discount">– $0</div>
+          </div>
+          <div class="bd-row" style="opacity:0.5; border-bottom: none; padding-bottom: 8px;">
+            <div class="bd-label" style="font-size:11.5px">Total proyecto</div>
+            <div class="bd-val price-anim" id="a-total" style="font-size:11.5px">$11.650.000</div>
+          </div>
+          
+          <div class="bd-iva" style="margin-top:12px; padding-top:12px; border-top: 1px dashed var(--border);">Valores en COP · No incluyen IVA</div>
+          <div class="bd-saving hidden" id="a-saving">Ahorro acumulado por compromiso de 6 meses: <b id="a-saving-val">$0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-comercial" id="tarifas">
+    <div class="section-toggle" onclick="toggleAcc('tarifas')">
+      <div class="section-head">
+        <h3>Tarifas</h3>
+        <h2>Valores de servicios <em>independientes</em>.</h2>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    
+    <div class="collapse-wrap" id="tarifas-wrap">
+      <div class="collapse-inner">
+        <div class="collapse-content">
+          <p class="subtitle-text" style="margin-bottom:22px">Tarifas para servicios solicitados por fuera de los paquetes anteriores, contenidos adicionales dentro de un paquete vigente, o productos puntuales que el cliente requiera cotizar de forma aislada.</p>
+
+          <div class="rate-grid">
+            <div class="rate-card">
+              <div class="rate-name">Dirección creativa de campaña</div>
+              <div class="rate-desc">Preproducción ejecutiva a planear: briefing, definición de formatos, moodboard, shotlist y guiones.</div>
+              <div class="rate-price">$450.000 <small>/ bloque de hasta 4 piezas</small></div>
+            </div>
+            <div class="rate-card">
+              <div class="rate-name">Sesión de producción audiovisual</div>
+              <div class="rate-desc">Incluye entrega de material de clips de video en alta.</div>
+              <div class="rate-price">$790.000 <small>/ hasta 4 horas en set</small></div>
+            </div>
+            <div class="rate-card">
+              <div class="rate-name">Edición de reel</div>
+              <div class="rate-desc">Montaje, etalonaje, diseño sonoro y gráficos básicos. Reel de hasta 60 segundos en formato vertical 4K.</div>
+              <div class="rate-price">$280.000 <small>/ pieza</small></div>
+            </div>
+            <div class="rate-card">
+              <div class="rate-name">Edición de pieza gráfica</div>
+              <div class="rate-desc">Diseño y Diagramación de piezas gráficas para redes, slides según dirección creativa. Diseño e ilustración vectorial cuando se requiera.</div>
+              <div class="rate-price">$200.000 <small>/ pieza</small></div>
+            </div>
+            <div class="rate-card" style="grid-column:1/-1">
+              <div class="rate-name">Edición y revelado de fotografía</div>
+              <div class="rate-desc">Selección previa del material, revelado digital de luz y color, entrega en JPG de alta calidad sin fotomontaje.</div>
+              <div class="rate-price">$50.000 <small>/ fotografía</small></div>
+            </div>
+          </div>
+          <div class="rate-note">Estas tarifas aplican para contenidos adicionales dentro de un plan vigente o para servicios contratados de forma independiente. Los valores son por unidad o sesión, no incluyen IVA y están sujetos a las mismas condiciones de revisión, propiedad y uso descritas en los términos generales.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-comercial" id="terminos">
+    <div class="section-toggle" onclick="toggleAcc('terminos')">
+      <div class="section-head">
+        <h3>Términos y condiciones</h3>
+        <h2>Cómo trabajamos <em>juntos</em>.</h2>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+
+    <div class="collapse-wrap" id="terminos-wrap">
+      <div class="collapse-inner">
+        <div class="collapse-content">
+          <div class="terms">
+            <div class="term-item">
+              <div class="term-title">Modalidad de contratación y pago</div>
+              <div class="term-body">El servicio se contrata bajo modalidad mensual recurrente (<strong>retainer</strong>) por un ciclo de 3 o 6 meses. La consultoría inicial puede liquidarse de contado al inicio del contrato o amortizarse de forma diferida dentro de las mensualidades según la opción elegida. Las mensualidades se pagan dentro de los <strong>cinco primeros días calendario</strong> de cada mes en curso; la factura del mes habilita la ejecución de los servicios de ese periodo.</div>
+            </div>
+            <div class="term-item">
+              <div class="term-title">IVA y costos no incluidos</div>
+              <div class="term-body">El valor <strong>no incluye IVA</strong>. Tampoco incluye gastos de viáticos (transporte y hospedaje fuera de Bogotá) en caso de ser requeridos, ni costos de producción adicionales (suministro de utilería de styling, rental de equipos técnicos de rodaje y personal adicional). Las retenciones de ley aplicables ya están contempladas en el valor ofertado. En caso de requerir una fecha adicional de registro, se realizarán los pagos adicionales correspondientes por día de producción.</div>
+            </div>
+            <div class="term-item">
+              <div class="term-title">Validez de la oferta</div>
+              <div class="term-body">La validez de esta oferta es de <strong>15 días calendario</strong> a partir de su fecha de emisión.</div>
+            </div>
+            <div class="term-item">
+              <div class="term-title">Rondas de revisión y aprobaciones</div>
+              <div class="term-body">Cada ciclo de contenidos incluye <strong>dos (2) rondas de revisión</strong> según se requiera, dentro del presupuesto del proyecto:<br>
+              <strong>· Primera ronda:</strong> el cliente podrá hacer retroalimentación sobre el material seleccionado siempre que no difiera de la idea y los acuerdos iniciales.<br>
+              <strong>· Segunda ronda:</strong> el cliente podrá hacer comentarios sólo sobre los cambios realizados después de la primera revisión. Si se requiere cambiar algún aspecto no mencionado en la primera ronda, se reserva el derecho a reajustar el precio según el trabajo adicional generado.<br>
+              <strong>· Corrección adicional:</strong> cualquier corrección fuera de las dos rondas establecidas tendrá un valor de <strong>$80.000 por pieza</strong>.<br>
+              La aprobación final de cada parrilla mensual corresponde al <strong>equipo de Aureanza y a Francisco Torres</strong>, designados por el cliente.</div>
+            </div>
+            <div class="term-item">
+              <div class="term-title">Plazos de entrega</div>
+              <div class="term-body">Se acordarán cronogramas de desarrollo y entrega de común acuerdo con el cliente. Una vez finalizada la fase de producción, el material finalizado se entrega en un plazo máximo de <strong>10 días hábiles</strong> tras la selección y aprobación del material por parte del cliente. Las demoras en aprobaciones y retroalimentación por parte del cliente <strong>afectarán las fechas de publicación y entrega</strong> sin que ello afecte los compromisos de entrega del estudio.</div>
+            </div>
+            <div class="term-item">
+              <div class="term-title">Continuidad y terminación</div>
+              <div class="term-body">El contrato se ejecuta mes a mes dentro del ciclo contratado. Si el cliente decide no continuar, debe notificarlo antes del cierre del mes en curso; el siguiente mes no se factura y se realiza un <strong>acta de cierre</strong> con entrega de todo el material producido hasta la fecha. <strong>No hay reembolso sobre lo ejecutado</strong>, ni sobre la consultoría inicial una vez entregado el manual visual y la estrategia.</div>
+            </div>
+            <div class="term-item">
+              <div class="term-title">Usos y derechos</div>
+              <div class="term-body">Se otorgan al cliente los derechos de uso del material finalizado sin limitaciones temporales, con fines comerciales y promocionales de las marcas contratadas. <strong>No incluye licencias de préstamo o venta del material a terceros</strong> distintos al contratante directo. Las publicaciones deben acompañarse de los créditos de autoría de acuerdo con la Ley 1915 de propiedad intelectual.</div>
+            </div>
+            <div class="term-item">
+              <div class="term-title">Propiedad del material y respaldo</div>
+              <div class="term-body">El estudio se reserva todos los derechos de autor sobre el material finalizado y el derecho a utilizarlo con fines promocionales y publicitarios del propio estudio. Los archivos originales se respaldan durante un año. <strong>No se entrega material en crudo o sin procesar</strong> bajo ninguna circunstancia.</div>
+            </div>
+            <div class="term-item">
+              <div class="term-title">Aceptación</div>
+              <div class="term-body">La aceptación de esta propuesta se formaliza mediante <strong>la firma del contrato</strong> entre las partes y el pago del setup inicial o de la primera mensualidad según el esquema configurado, lo cual corresponde a la celebración del respectivo contrato.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-l">tragaluz.<br><span style="font-style:normal;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3)">Narrativas espaciales</span></div>
+      <div class="footer-r">
+        tragaluzstudio@gmail.com<br>
+        3046647238 · 316 3571245<br>
+        tragaluz.myportfolio.com
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// NAVEGACIÓN ENTRE VISTAS
+function switchView(viewId) {
+  // Ocultar todas las vistas
+  document.querySelectorAll('.page-view').forEach(view => {
+    view.classList.remove('active');
+    setTimeout(() => { view.style.display = 'none'; }, 400); // Esperar que termine la animación
+  });
+
+  // Mostrar la vista deseada
+  setTimeout(() => {
+    const target = document.getElementById(viewId);
+    target.style.display = 'block';
+    setTimeout(() => { target.classList.add('active'); }, 50); // Pequeño delay para disparar opacidad
+    window.scrollTo(0, 0);
+  }, 400);
+}
+
+// LÓGICA DE COTIZACIÓN (Mantenida del archivo original)
+const state = {
+  pkg: 1,
+  dur: 3,
+  consMode: 'contado', 
+  consInc: true, 
+  gest: false
+};
+
+const PRICES = {
+  consultoriaTotal: 3160000, 
+  desarrolloContenidos: { 1: 2100000, 2: 3830000, 3: 6650000 },
+  gestionMedios: { 1: 1200000, 2: 1900000, 3: 2500000 },
+  produccionDesglose: {
+    1: { prep: '4 Contenidos', ses: '1 Sesión de 4H', reels: '2 Reels hasta 60s c/u', graf: '2 Piezas Gráficas', foto: '10 Fotografías' },
+    2: { prep: '8 Contenidos', ses: '2 Sesiones de 4H c/u', reels: '4 Reels hasta 60s c/u', graf: '4 Piezas Gráficas', foto: '20 Fotografías' },
+    3: { prep: '16 Contenidos', ses: '4 Sesiones de 3H c/u', reels: '8 Reels hasta 60s c/u', graf: '8 Piezas Gráficas', foto: '40 Fotografías' }
+  }
+};
+
+function fmt(n) {
+  if (n === 0) return "$0";
+  const isNeg = n < 0;
+  const abs = Math.abs(n);
+  const str = abs.toLocaleString('es-CO', { maximumFractionDigits: 0 }).replace(/,/g, '.');
+  return (isNeg ? "– " : "") + "$" + str;
+}
+
+function flash(ids) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('flash');
+  });
+  setTimeout(() => {
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('flash');
+    });
+  }, 150);
+}
+
+function setPkg(opt, pkg) {
+  state.pkg = pkg;
+  document.querySelectorAll(`#a-pkg-sel .sel-btn`).forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.pkg) === pkg);
+  });
+  recalc();
+}
+
+function setDur(opt, dur) {
+  state.dur = dur;
+  document.querySelectorAll(`#a-dur-sel .sel-btn`).forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.dur) === dur);
+  });
+  recalc();
+}
+
+function setConsMode(mode) {
+  state.consMode = mode;
+  document.querySelectorAll(`#a-cons-sel .sel-btn`).forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  recalc();
+}
+
+function toggleCons() {
+  state.consInc = !state.consInc;
+  document.getElementById('a-cons-toggle').classList.toggle('active', state.consInc);
+  document.getElementById('a-cons-payment-row').style.display = state.consInc ? 'flex' : 'none';
+  recalc();
+}
+
+function toggleGest() {
+  state.gest = !state.gest;
+  document.getElementById('a-gest-toggle').classList.toggle('active', state.gest);
+  document.getElementById('a-gest-row').classList.toggle('hidden', !state.gest);
+  recalc();
+}
+
+function toggleAcc(id) {
+  const wrap = document.getElementById(id + '-wrap');
+  const toggleBtn = wrap.previousElementSibling;
+  wrap.classList.toggle('open');
+  toggleBtn.classList.toggle('open');
+}
+
+function scrollTo2(sel) {
+  const el = document.querySelector(sel);
+  if (el) {
+    if (sel === '#tarifas' || sel === '#terminos') {
+      const id = sel.replace('#', '');
+      const wrap = document.getElementById(id + '-wrap');
+      const toggleBtn = wrap.previousElementSibling;
+      if (!wrap.classList.contains('open')) {
+        wrap.classList.add('open');
+        toggleBtn.classList.add('open');
+      }
+    }
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function recalc() {
+  const { pkg, dur, consMode, consInc, gest } = state;
+  
+  const currentDesglose = PRICES.produccionDesglose[pkg];
+  document.getElementById('prod-prep').textContent = currentDesglose.prep;
+  document.getElementById('prod-ses').textContent = currentDesglose.ses;
+  document.getElementById('prod-reels').textContent = currentDesglose.reels;
+  document.getElementById('prod-graf').textContent = currentDesglose.graf;
+  document.getElementById('prod-foto').textContent = currentDesglose.foto;
+
+  document.getElementById('cons-sub-contado').textContent = `${fmt(PRICES.consultoriaTotal)} pago único`;
+  document.getElementById('cons-sub-3m').textContent = `+${fmt(Math.round(PRICES.consultoriaTotal/3))} / mes`;
+  document.getElementById('cons-sub-6m').textContent = `+${fmt(Math.round(PRICES.consultoriaTotal/6))} / mes`;
+  
+  let setupFeeVis = 0;
+  let amortizacionMensual = 0;
+  
+  if (consInc) {
+    if (consMode === 'contado') {
+      setupFeeVis = PRICES.consultoriaTotal;
+      amortizacionMensual = 0;
+      document.getElementById('a-setup-row').classList.remove('hidden');
+      document.getElementById('a-cons-amort-row').style.display = 'none';
+      document.getElementById('a-setup-sub').textContent = 'Modalidad de pago: Contado al inicio';
+    } else if (consMode === '3meses') {
+      setupFeeVis = 0;
+      amortizacionMensual = Math.round(PRICES.consultoriaTotal / 3);
+      document.getElementById('a-setup-row').classList.add('hidden');
+      document.getElementById('a-cons-amort-row').style.display = 'flex';
+    } else if (consMode === '6meses') {
+      setupFeeVis = 0;
+      amortizacionMensual = Math.round(PRICES.consultoriaTotal / 6);
+      document.getElementById('a-setup-row').classList.add('hidden');
+      document.getElementById('a-cons-amort-row').style.display = 'flex';
+    }
+  } else {
+    setupFeeVis = 0;
+    amortizacionMensual = 0;
+    document.getElementById('a-setup-row').classList.add('hidden');
+    document.getElementById('a-cons-amort-row').style.display = 'none';
+  }
+
+  const baseServicio = PRICES.desarrolloContenidos[pkg];
+  const gestPrice = PRICES.gestionMedios[pkg];
+  const gestVal = gest ? gestPrice : 0;
+  
+  const monthlyInvoice = baseServicio + gestVal + amortizacionMensual;
+  const subtotalRecurrenteServicios = (baseServicio + gestVal) * dur;
+  const discount = dur === 6 ? Math.round(subtotalRecurrenteServicios * 0.05) : 0;
+  const totalProyecto = setupFeeVis + (monthlyInvoice * dur) - discount;
+
+  flash(['a-base', 'a-monthly', 'a-recurring', 'a-discount', 'a-total', 'a-gest-val', 'a-gest-price', 'a-cons-amort', 'a-setup']);
+
+  document.getElementById('a-setup').textContent = fmt(setupFeeVis);
+  document.getElementById('a-base').textContent = fmt(baseServicio);
+  document.getElementById('a-cons-amort').textContent = fmt(amortizacionMensual);
+  
+  const subMap = {
+    1: 'Paquete 1 · 4 contenidos/mes',
+    2: 'Paquete 2 · 8 contenidos/mes',
+    3: 'Paquete 3 · 16 contenidos/mes'
+  };
+  document.getElementById('a-base-sub').textContent = subMap[pkg];
+
+  document.getElementById('a-gest-val').textContent = fmt(gestPrice);
+  document.getElementById('a-gest-price').textContent = `+ ${fmt(gestPrice)}/mes`;
+  document.getElementById('a-gest-sub').textContent = `Variable según volumen · Paquete ${pkg}`;
+
+  document.getElementById('a-monthly').textContent = fmt(monthlyInvoice);
+  document.getElementById('a-recurring').textContent = fmt((baseServicio + gestVal) * dur);
+  document.getElementById('a-recurring-lbl').textContent = `Subtotal servicios mensuales · ${dur} meses`;
+  document.getElementById('a-discount').textContent = "– " + fmt(discount).replace("– ", "");
+  document.getElementById('a-discount-row').classList.toggle('hidden', dur !== 6);
+  document.getElementById('a-total').textContent = fmt(totalProyecto);
+
+  document.getElementById('a-saving').classList.toggle('hidden', dur !== 6);
+  if (dur === 6) {
+    document.getElementById('a-saving-val').textContent = fmt(discount);
+  }
+}
+
+// Inicializar cálculos al cargar
+recalc();
+</script>
+</body>
+</html>
